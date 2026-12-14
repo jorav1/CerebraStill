@@ -1,0 +1,26 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="CerebraStill.App"
+             xmlns:local="using:CerebraStill"
+             RequestedThemeVariant="Dark">
+             <!-- The CerebraStill palette (Themes/Colors.axaml) is designed for a dark UI, so the app pins the Dark theme variant instead of following the system. -->
+    <!-- The CerebraStill palette (colors + brushes) at application scope, so every
+         window and control style can resolve it via DynamicResource. -->
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceInclude Source="avares://CerebraStill/Themes/Colors.axaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+
+    <Application.DataTemplates>
+        <local:ViewLocator/>
+    </Application.DataTemplates>
+  
+    <Application.Styles>
+        <FluentTheme />
+        <!-- Control styles over the palette; the palette itself lives in Application.Resources. -->
+        <StyleInclude Source="avares://CerebraStill/Themes/Controls.axaml"/>
+    </Application.Styles>
+</Application>

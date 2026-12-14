@@ -1,0 +1,53 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+      <!-- Backgrounds -->
+    <Color x:Key="BackgroundColor">#12110F</Color>
+    <Color x:Key="SurfaceColor">#1D1A16</Color>
+    <Color x:Key="SurfaceElevatedColor">#29241D</Color>
+    <Color x:Key="SurfaceHoverColor">#332C22</Color>
+    <Color x:Key="SurfaceSelectedColor">#3A3020</Color>
+
+    <!-- Borders -->
+    <Color x:Key="BorderColor">#51432F</Color>
+
+    <!-- Typography -->
+    <Color x:Key="TextPrimaryColor">#E8DFC9</Color>
+    <Color x:Key="TextSecondaryColor">#B7AA91</Color>
+    <Color x:Key="TextDisabledColor">#766D5E</Color>
+
+    <!-- Brand -->
+    <Color x:Key="AccentColor">#C6A45C</Color>
+    <Color x:Key="AccentHoverColor">#D8BB7A</Color>
+    <Color x:Key="AccentPressedColor">#A98543</Color>
+    <Color x:Key="AccentSubtleColor">#3A3020</Color>
+
+    <!-- Semantic -->
+    <Color x:Key="SuccessColor">#91A77B</Color>
+    <Color x:Key="WarningColor">#D4A45E</Color>
+    <Color x:Key="ErrorColor">#C87968</Color>
+    <Color x:Key="InfoColor">#A6B2B0</Color>
+<!-- Brushes derived from the colors above. Semantic names (no "Color" suffix)
+         so views read like {DynamicResource AccentBrush}. -->
+    <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource BackgroundColor}"/>
+    <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}"/>
+    <SolidColorBrush x:Key="SurfaceElevatedBrush" Color="{StaticResource SurfaceElevatedColor}"/>
+    <SolidColorBrush x:Key="SurfaceHoverBrush" Color="{StaticResource SurfaceHoverColor}"/>
+    <SolidColorBrush x:Key="DividerBrush" Color="{StaticResource BorderColor}"/>
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}"/>
+    <SolidColorBrush x:Key="TextDisabledBrush" Color="{StaticResource TextDisabledColor}"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}"/>
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="{StaticResource AccentHoverColor}"/>
+    <SolidColorBrush x:Key="AccentPressedBrush" Color="{StaticResource AccentPressedColor}"/>
+    <SolidColorBrush x:Key="AccentSubtleBrush" Color="{StaticResource AccentSubtleColor}"/>
+    <SolidColorBrush x:Key="TealBrush" Color="{StaticResource TealColor}"/>
+    <SolidColorBrush x:Key="WarmHighlightBrush" Color="{StaticResource WarmHighlightColor}"/>
+    <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}"/>
+    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}"/>
+    <SolidColorBrush x:Key="ErrorBrush" Color="{StaticResource ErrorColor}"/>
+    <SolidColorBrush x:Key="InfoBrush" Color="{StaticResource InfoColor}"/>
+    <!-- Error panel tint: ErrorColor at 20% alpha, for use over dark backgrounds. -->
+    <SolidColorBrush x:Key="ErrorPanelBrush" Color="#33E77F83"/>
+</ResourceDictionary>

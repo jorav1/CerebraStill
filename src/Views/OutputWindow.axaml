@@ -1,0 +1,23 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:CerebraStill.ViewModels"
+        x:Class="CerebraStill.Views.OutputWindow"
+        x:DataType="vm:OutputWindowViewModel"
+        Title="{Binding TitleText}"
+        Icon="/Assets/CerebraStill_icon_256.png"
+        Width="900" Height="760"
+        WindowStartupLocation="CenterScreen" ShowInTaskbar="True">
+
+    <!-- Dedicated reading window for the generated output: a wide, wrapped, read-only view of the
+         script plus Export/Close. The view only binds — the content is a snapshot taken when the
+         window opened, and Export runs the main window's project-folder-aware export (the same
+         behavior as the Save button on the control panel). -->
+    <Grid RowDefinitions="Auto,*" Margin="20">
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*" Margin="0,0,0,12">
+            <Button Content="Export…" Command="{Binding ExportCommand}"/>
+            <Button Grid.Column="1" Content="Close" Command="{Binding CloseCommand}" HorizontalAlignment="Right"/>
+        </Grid>
+        <TextBox Grid.Row="1" Text="{Binding ContentText, Mode=OneWay}" IsReadOnly="True"
+                 TextWrapping="Wrap" FontSize="15" Padding="12"/>
+    </Grid>
+</Window>

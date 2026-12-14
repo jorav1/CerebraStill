@@ -1,0 +1,12 @@
+root = true
+
+# Avalonia 12 compiles XAML with source generators. SettingsWindow and
+# PromptsWindow are constructed in code with DI-injected view models (see
+# MainWindowViewModel.OpenSettingsAsync/OpenPromptsAsync), so they are
+# deliberately NOT loadable via the runtime XAML loader (avares URI) — the
+# AVLN3001 "no public constructor" warning does not apply to that pattern,
+# and adding a dead parameterless constructor just to silence it would mean
+# a service locator. Keep the windows constructor-injected. This uses Avalonia's
+# own per-code editorconfig rule (avalonia_xaml_diagnostic.<CODE>.severity), the
+# official opt-out handled by XamlCompilerDiagnosticsFilter in Avalonia.Build.Tasks.
+avalonia_xaml_diagnostic.AVLN3001.severity = none

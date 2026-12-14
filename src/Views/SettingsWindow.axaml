@@ -1,0 +1,61 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:CerebraStill.ViewModels"
+        x:Class="CerebraStill.Views.SettingsWindow"
+        x:DataType="vm:LlmSettingsViewModel"
+        Title="LLM Server Settings"
+        Icon="/Assets/CerebraStill_icon_256.png"
+        Width="480" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+
+    <!-- The LLM connection settings dialog: endpoint + optional bearer token. The view only binds;
+         save/cancel/persist all live in LlmSettingsViewModel. -->
+    <StackPanel Margin="20" Spacing="10">
+        <TextBlock Text="Server endpoint" FontSize="14" FontWeight="SemiBold"/>
+        <TextBox Text="{Binding Endpoint}" PlaceholderText="http://localhost:1234/v1"/>
+
+        <TextBlock Text="Model name" FontSize="14" FontWeight="SemiBold" Margin="0,8,0,0"/>
+        <TextBox Text="{Binding Model}" PlaceholderText="Model id the server serves, e.g. qwen4"/>
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+            <StackPanel Spacing="4">
+                <TextBlock Text="Temperature" FontSize="14" FontWeight="SemiBold"/>
+                <TextBox Text="{Binding Temperature}" PlaceholderText="0.2"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="4">
+                <TextBlock Text="Max tokens per call" FontSize="14" FontWeight="SemiBold"/>
+                <TextBox Text="{Binding MaxTokens}" PlaceholderText="2048"/>
+            </StackPanel>
+        </Grid>
+
+        <TextBlock Text="Request timeout (seconds)" FontSize="14" FontWeight="SemiBold" Margin="0,8,0,0"/>
+        <TextBox Text="{Binding TimeoutSeconds}" PlaceholderText="120"/>
+
+        <!-- Words-per-minute values drive the displayed duration estimates only (issue: Output Duration
+             Presets and Duration Estimation); they never feed the pipeline's spoken-word budget. -->
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,8,0,0">
+            <StackPanel Spacing="4">
+                <TextBlock Text="Reading speed (words/min)" FontSize="14" FontWeight="SemiBold"/>
+                <TextBox Text="{Binding ReadingWordsPerMinute}" PlaceholderText="200"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="4">
+                <TextBlock Text="Speaking speed (words/min)" FontSize="14" FontWeight="SemiBold"/>
+                <TextBox Text="{Binding SpeakingWordsPerMinute}" PlaceholderText="130"/>
+            </StackPanel>
+        </Grid>
+        <TextBlock Text="These speeds only affect the duration estimates shown after a run: the app divides the output's word count by them to estimate reading and speaking time. They never change the generated text — its length is set by the target duration (budgeted by the pipeline at about 120 words per minute)."
+                   FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
+
+        <TextBlock Text="API key (optional)" FontSize="14" FontWeight="SemiBold" Margin="0,8,0,0"/>
+        <TextBox Text="{Binding ApiKey}" RevealPassword="True" PlaceholderText="Bearer token, if the server requires one"/>
+
+        <!-- Figure vision (issue: Figure Information Pipeline, phase 2): off by default; when on, caption-less
+             figures are described by the local model during knowledge extraction. Needs a vision model. -->
+        <CheckBox IsChecked="{Binding EnableFigureVision}" Margin="0,8,0,0" FontSize="13"
+                  Content="Describe figures without captions (requires a vision model)"/>
+        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="Cancel" Command="{Binding CancelCommand}" IsCancel="True"/>
+            <Button Content="Save" Command="{Binding SaveCommand}"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

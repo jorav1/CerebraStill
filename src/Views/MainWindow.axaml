@@ -1,0 +1,276 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:CerebraStill.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="750"
+        x:Class="CerebraStill.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/CerebraStill_icon_256.png"
+        Title="CerebraStill"
+        Width="1100" Height="750" MinWidth="860" MinHeight="560">
+
+    <!-- MVP control panel layout (issue: Build the MVP Avalonia UI). Views contain no business logic —
+         everything binds to MainWindowViewModel, which delegates to the registered services.
+         Settings (LLM server) and Prompts (system prompt per LLM stage) open as modal dialogs from the header. -->
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- ── Header ─────────────────────────────────────────────────────── -->
+        <Border Grid.Row="0" Padding="16,12" BorderBrush="{DynamicResource DividerBrush}" BorderThickness="0,0,0,1">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="CerebraStill" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding CurrentProjectText, FallbackValue='No project open'}" VerticalAlignment="Center" Opacity="0.7"
+                               MaxWidth="420" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding CurrentProjectText}"/>
+                    <Button Content="Settings" Command="{Binding OpenSettingsCommand}"/>
+                    <Button Content="Prompts" Command="{Binding OpenPromptsCommand}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ── Body: sidebar + main pane ──────────────────────────────────── -->
+        <Grid Grid.Row="1" ColumnDefinitions="280,*">
+
+            <!-- Sidebar: Projects / Books -->
+            <Border Grid.Column="0" Padding="12" BorderBrush="{DynamicResource DividerBrush}" BorderThickness="0,0,1,0">
+                <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto,*" RowSpacing="8">
+
+                    <TextBlock Grid.Row="0" Text="Projects" FontSize="14" FontWeight="SemiBold"/>
+
+                    <Button Grid.Row="1" Content="Open Project Folder…" HorizontalAlignment="Stretch"
+                            Command="{Binding OpenProjectCommand}"/>
+
+                    <!-- The hint makes the folder-first flow explicit: Open Project already creates the project, so Create is only the folder-less path. -->
+                    <TextBlock Grid.Row="2" Text="Opening a folder is enough: the project is created and named after it automatically. Use Create only for a project without a folder."
+                               FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
+
+                    <DockPanel Grid.Row="3">
+                        <Button DockPanel.Dock="Right" Content="Create" Margin="6,0,0,0"
+                                Command="{Binding CreateProjectCommand}"/>
+                        <TextBox Text="{Binding NewProjectName}" PlaceholderText="New project name"/>
+                    </DockPanel>
+                    <ListBox Grid.Row="4" ItemsSource="{Binding Projects}" SelectedItem="{Binding SelectedProject}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ProjectItem">
+                                <TextBlock Text="{Binding Name}"/>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <TextBlock Grid.Row="5" Text="Books" FontSize="14" FontWeight="SemiBold" Margin="0,8,0,0"/>
+
+                    <ListBox Grid.Row="6" ItemsSource="{Binding Books}" SelectedItem="{Binding SelectedBook}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:BookItem">
+                                <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis"/>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+
+            <!-- Main pane -->
+            <ScrollViewer Grid.Column="1">
+                <StackPanel Margin="20" Spacing="14">
+
+                    <TextBlock Text="Current Book" FontSize="16" FontWeight="SemiBold"/>
+
+                    <Button Content="Import Document" HorizontalAlignment="Left"
+                            Command="{Binding ImportDocumentCommand}"/>
+
+                    <TextBlock Text="Book Information" FontSize="14" FontWeight="SemiBold"/>
+                    <Grid ColumnDefinitions="Auto,*" RowSpacing="4" ColumnSpacing="12">
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Title:" Opacity="0.7"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding BookTitle}"/>
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Author:" Opacity="0.7"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding BookAuthor}"/>
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Pages:" Opacity="0.7"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding BookPagesText}"/>
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Words:" Opacity="0.7"/>
+                        <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding BookWordsText}"/>
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Chunks:" Opacity="0.7"/>
+                        <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding BookChunksText}"/>
+                        <TextBlock Grid.Row="5" Grid.Column="0" Text="File:" Opacity="0.7"/>
+                        <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding BookFile}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding BookFile}"/>
+                        <TextBlock Grid.Row="6" Grid.Column="0" Text="Hash:" Opacity="0.7"/>
+                        <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding BookHash}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding BookHash}"/>
+                    </Grid>
+
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <!-- Presets are UI convenience only: selecting one sets TargetMinutes, the same value
+                             handed to the pipeline. The TextBox remains the Custom input. -->
+                        <ComboBox ItemsSource="{Binding DurationPresets}" SelectedItem="{Binding SelectedPreset}"
+                                  Width="160" VerticalAlignment="Center">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="vm:DurationPreset">
+                                    <TextBlock Text="{Binding Name}"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <TextBlock Text="Target duration:" VerticalAlignment="Center"/>
+                        <TextBox Text="{Binding TargetMinutes}" Width="90" HorizontalContentAlignment="Right"/>
+                        <TextBlock Text="minutes" VerticalAlignment="Center" Opacity="0.7"/>
+                    </StackPanel>
+                    <!-- Optional focus instructions (issue: Custom Focus Instructions): untrusted user input —
+                         the orchestrator normalizes it and enforces the same 500-character limit. -->
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="Focus:" VerticalAlignment="Center"/>
+                        <TextBox Text="{Binding FocusInstructions}" Width="320" MaxLength="500"
+                                 PlaceholderText="What should this distillation focus on?"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Content="Start Processing" Command="{Binding StartProcessingCommand}"/>
+                        <Button Content="Cancel" Command="{Binding CancelCommand}" IsVisible="{Binding IsRunning}"/>
+                    </StackPanel>
+
+                    <TextBlock Text="Pipeline" FontSize="14" FontWeight="SemiBold"/>
+                    <!-- Stage items are plain observables (not ViewModelBase) rendered by this DataTemplate —
+                         the ViewLocator must never be asked for a stage view. -->
+                    <ItemsControl ItemsSource="{Binding Stages}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:StageStatusItem">
+                                <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,1">
+                                    <TextBlock Text="{Binding Symbol}" Width="18"/>
+                                    <TextBlock Text="{Binding Name}" MinWidth="180"/>
+                                    <TextBlock Text="{Binding Status}" Opacity="0.6"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <ProgressBar Value="{Binding OverallProgress}" Maximum="100" Height="6"/>
+
+                    <!-- Error panel: understandable, stage-scoped messages with Retry — never stack traces. -->
+                    <Border IsVisible="{Binding HasError}" Background="{DynamicResource ErrorPanelBrush}" CornerRadius="4" Padding="12">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="{Binding ErrorMessage}" TextWrapping="Wrap"/>
+                            <Button Content="Retry" HorizontalAlignment="Left" Command="{Binding RetryCommand}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Text="Output" FontSize="14" FontWeight="SemiBold"/>
+                    <TextBox Text="{Binding OutputText}" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
+                             Height="220"
+                             FontFamily="Consolas,Menlo,monospace" FontSize="13"/>
+
+                    <!-- Duration statistics (issue: Output Duration Presets and Duration Estimation) — computed by
+                         IDurationCalculationService from the final generated text; never NaN, even for short outputs. -->
+                    <StackPanel IsVisible="{Binding HasDurationStats}" Spacing="4">
+                        <TextBlock Text="Duration statistics" FontSize="14" FontWeight="SemiBold" ToolTip.Tip="Computed from the output's word count using your reading/speaking speeds (Settings dialog). These speeds never change the generated text; its length is set by the target duration."/>
+                        <Grid ColumnDefinitions="Auto,*" RowSpacing="2" ColumnSpacing="12">
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Word count:" Opacity="0.7"/>
+                            <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding WordCountText}"/>
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Estimated reading:" Opacity="0.7"/>
+                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding ReadingDurationText}"/>
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Estimated speaking:" Opacity="0.7"/>
+                            <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SpeakingDurationText}"/>
+                            <TextBlock Grid.Row="3" Grid.Column="0" Text="Target duration:" Opacity="0.7"/>
+                            <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding TargetDurationText}"/>
+                            <TextBlock Grid.Row="4" Grid.Column="0" Text="Actual estimated:" Opacity="0.7"/>
+                            <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding ActualDurationText}"/>
+                            <TextBlock Grid.Row="5" Grid.Column="0" Text="Difference:" Opacity="0.7"/>
+                            <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding DifferenceDurationText}"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding HasOutput}">
+                        <Button Content="Copy" Command="{Binding CopyCommand}"/>
+                        <Button Content="Save" Command="{Binding SaveCommand}"/>
+                        <Button Content="Open in Window" Command="{Binding OpenOutputWindowCommand}"/>
+                        <Button Content="Regenerate" Command="{Binding RegenerateCommand}"/>
+                    </StackPanel>
+                    <!-- Saved-output history (issue: Multiple Saved Output Versions) — every generation
+                         appends a row; Open loads one into the pane above, Delete removes only that output
+                         (the book and all pipeline artifacts survive). The view only binds. -->
+                    <!-- Saved-output history (issue: Multiple Saved Output Versions) — every generation
+                         appends a row; Open loads one into the pane above, Delete removes only that output
+                         (the book and all pipeline artifacts survive). The view only binds. -->
+                    <TextBlock Text="Saved Outputs" FontSize="14" FontWeight="SemiBold"/>
+                    <!-- State feedback (issue: Output History and Generation Metadata UI): a generating
+                         hint while a run is in progress, and the empty/load-failure/deletion message. -->
+                    <TextBlock Text="Generating output…" IsVisible="{Binding IsRunning}" Opacity="0.7" FontSize="12"/>
+                    <TextBlock Text="{Binding OutputHistoryMessage}" IsVisible="{Binding HasOutputHistoryMessage}"
+                               Opacity="0.7" FontSize="12" TextWrapping="Wrap"/>
+                    <ListBox ItemsSource="{Binding OutputHistory}" SelectedItem="{Binding SelectedOutput}" MaxHeight="220">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:OutputHistoryItem">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{Binding DurationText}" Opacity="0.7" FontSize="12"/>
+                                    <TextBlock Text="{Binding CreatedText}" Opacity="0.7" FontSize="12"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Content="Open" Command="{Binding OpenOutputCommand}"/>
+                        <Button Content="Delete" Command="{Binding DeleteOutputCommand}"/>
+                    </StackPanel>
+                    <!-- Generation metadata of the opened output (issue: Output History and Generation
+                         Metadata UI) — stored values, "—" for missing legacy fields; the Focus row hides
+                         when the output was generated without focus. The history list stays visible above,
+                         so returning to the book's outputs needs no navigation. -->
+                    <StackPanel IsVisible="{Binding HasOutputMetadata}" Spacing="4">
+                        <TextBlock Text="Generation metadata" FontSize="14" FontWeight="SemiBold"/>
+                        <Grid ColumnDefinitions="Auto,*" RowSpacing="2" ColumnSpacing="12">
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Title:" Opacity="0.7"/>
+                            <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding OutputTitleText}" TextWrapping="Wrap"/>
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Target duration:" Opacity="0.7"/>
+                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding OutputTargetDurationText}"/>
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Actual duration:" Opacity="0.7"/>
+                            <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding OutputActualDurationText}"/>
+                            <TextBlock Grid.Row="3" Grid.Column="0" Text="Word count:" Opacity="0.7"/>
+                            <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding OutputWordCountText}"/>
+                            <TextBlock Grid.Row="4" Grid.Column="0" Text="Generated:" Opacity="0.7"/>
+                            <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding OutputGeneratedText}"/>
+                            <TextBlock Grid.Row="5" Grid.Column="0" Text="Model:" Opacity="0.7"/>
+                            <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding OutputModelText}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding OutputModelText}"/>
+                        </Grid>
+                        <StackPanel Orientation="Horizontal" Spacing="12" IsVisible="{Binding HasOutputFocus}">
+                            <TextBlock Text="Focus:" Opacity="0.7"/>
+                            <TextBlock Text="{Binding OutputFocusText}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- ── Status / Progress bar ──────────────────────────────────────── -->
+        <Border Grid.Row="2" Padding="16,8" BorderBrush="{DynamicResource DividerBrush}" BorderThickness="0,1,0,0">
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="16">
+                <TextBlock Text="{Binding CurrentStageText}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                <ProgressBar Grid.Column="1" Value="{Binding OverallProgress}" Maximum="100" Width="200" VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="2" Text="{Binding ElapsedText}" VerticalAlignment="Center" Opacity="0.7"/>
+            </Grid>
+        </Border>
+    </Grid>
+
+</Window>

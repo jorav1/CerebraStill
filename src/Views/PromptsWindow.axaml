@@ -1,0 +1,42 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:CerebraStill.ViewModels"
+        x:Class="CerebraStill.Views.PromptsWindow"
+        x:DataType="vm:PromptsViewModel"
+        Title="Edit LLM Prompts"
+        Icon="/Assets/CerebraStill_icon_256.png"
+        Width="860" Height="640"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+
+    <!-- The prompt editor dialog: one tab per LLM stage, each an editable copy of the effective
+         system prompt. The view only binds; save/cancel/persist all live in PromptsViewModel. -->
+    <DockPanel Margin="16">
+        <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Opacity="0.7" Margin="0,0,0,10"
+                   Text="Edits apply to the next pipeline run and re-run the stages that use them. Setting a prompt back to its default (or leaving it blank) resets it."/>
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="Cancel" Command="{Binding CancelCommand}" IsCancel="True"/>
+            <Button Content="Save" Command="{Binding SaveCommand}"/>
+        </StackPanel>
+        <TabControl ItemsSource="{Binding Prompts}" SelectedIndex="0">
+            <TabControl.ItemTemplate>
+                <DataTemplate DataType="vm:PromptEditItem">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <TextBlock Text="{Binding DisplayName}"/>
+                        <TextBlock Text="edited" FontWeight="SemiBold" VerticalAlignment="Center" IsVisible="{Binding IsModified}"/>
+                    </StackPanel>
+                </DataTemplate>
+            </TabControl.ItemTemplate>
+            <TabControl.ContentTemplate>
+                <DataTemplate DataType="vm:PromptEditItem">
+                    <DockPanel Margin="8">
+                        <Button DockPanel.Dock="Top" Content="Reset to default" Command="{Binding ResetCommand}"
+                                HorizontalAlignment="Left" Margin="0,0,0,8" IsEnabled="{Binding IsModified}"/>
+                        <TextBox Text="{Binding Text}" AcceptsReturn="True" TextWrapping="Wrap"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                 ScrollViewer.VerticalScrollBarVisibility="Auto"/>
+                    </DockPanel>
+                </DataTemplate>
+            </TabControl.ContentTemplate>
+        </TabControl>
+    </DockPanel>
+</Window>
