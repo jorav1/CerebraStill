@@ -205,7 +205,6 @@ knowledge-graph model, and one page per feature (document import, semantic chunk
 extraction, concept resolution and graphs, graph analysis and distillation, narrative planning and
 output generation, the UI, export, saved output versions, and prompt editing).
 [docs/project.md](docs/project.md) tracks what is implemented.
-
 ## Third-party components
 
 CerebraStill is built on the open-source packages below. Licenses are as declared by each package; this section is the attribution record for redistribution — keep it when you fork or repackage the app.
@@ -226,9 +225,3 @@ CerebraStill is built on the open-source packages below. Licenses are as declare
 `AvaloniaUI.DiagnosticsSupport` 2.2.1 is development-only (Debug builds; excluded from Release publishes) and declares no license — AvaloniaUI project tooling.
 
 OpenDocument (.odt) import is home-made on the base class library (ZIP + XML) and adds no third-party dependency.
-
-## License
-
-CerebraStill is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. See [LICENSE](LICENSE) for the full text.
-
-Copyright (C) 2026 Joonas Ravila

@@ -1,9 +1,21 @@
 using CerebraStill.Data;
 using CerebraStill.Data.Entities;
 using CerebraStill.Models;
-using CerebraStill.Services;
 using Microsoft.EntityFrameworkCore;
 using Xunit;
+using CerebraStill.Services.Pipeline;
+using CerebraStill.Services.Project;
+using CerebraStill.Services.Llm.Abstractions;
+using CerebraStill.Services.Output;
+using CerebraStill.Services.Pipeline.Abstractions;
+using CerebraStill.Services.Knowledge.Abstractions;
+using CerebraStill.Services.Parsing;
+using CerebraStill.Services.Project.Abstractions;
+using CerebraStill.Services.Knowledge;
+using CerebraStill.Services.Figures;
+using CerebraStill.Services.Distillation;
+using CerebraStill.Services.Llm;
+using CerebraStill.Services.Chunking;
 
 namespace CerebraStill.Tests;
 

@@ -1,6 +1,7 @@
 using CerebraStill.Models;
-using CerebraStill.Services;
 using Xunit;
+using CerebraStill.Services.Pipeline.Abstractions;
+using CerebraStill.Services.Llm;
 
 namespace CerebraStill.Tests;
 

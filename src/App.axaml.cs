@@ -6,6 +6,8 @@ using CerebraStill.Services;
 using CerebraStill.ViewModels;
 using CerebraStill.Views;
 using Microsoft.Extensions.DependencyInjection;
+using CerebraStill.Services.Llm.Abstractions;
+using CerebraStill.Services.Project.Abstractions;
 
 namespace CerebraStill;
 

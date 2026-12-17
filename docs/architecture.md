@@ -251,6 +251,18 @@ CerebraStill/
 │   ├── ViewModels/
 │   ├── Views/
 │   ├── Services/
+│   │   ├── Common/            # shared static helpers (Hashing, TextStatistics)
+│   │   ├── Llm/               # LLM client, settings, JSON repair, retries
+│   │   ├── Parsing/           # PDF/DOCX/ODT parsers, import, text normalization
+│   │   ├── Chunking/
+│   │   ├── Knowledge/         # extraction, concept resolution, graph build/analysis
+│   │   ├── Distillation/      # distillation + narrative planning
+│   │   ├── Output/            # generation, history, duration statistics
+│   │   ├── Export/
+│   │   ├── Figures/           # figure description
+│   │   ├── Project/           # book, project, prompt store, database
+│   │   ├── Pipeline/          # orchestrator + run logging
+│   │   └── <Area>/Abstractions/  # one subfolder per area holding that area's interfaces
 │   └── Data/
 │
 ├── docs/

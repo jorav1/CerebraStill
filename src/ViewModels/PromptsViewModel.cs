@@ -1,5 +1,5 @@
 using CommunityToolkit.Mvvm.Input;
-using CerebraStill.Services;
+using CerebraStill.Services.Project.Abstractions;
 
 namespace CerebraStill.ViewModels;
 

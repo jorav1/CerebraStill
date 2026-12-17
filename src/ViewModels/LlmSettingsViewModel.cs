@@ -1,7 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using CerebraStill.Models;
-using CerebraStill.Services;
+using CerebraStill.Services.Llm.Abstractions;
 
 namespace CerebraStill.ViewModels;
 

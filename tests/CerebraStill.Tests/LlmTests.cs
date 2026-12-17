@@ -4,6 +4,8 @@ using CerebraStill.Models;
 using CerebraStill.Services;
 using Microsoft.Extensions.Http;
 using Xunit;
+using CerebraStill.Services.Llm;
+using CerebraStill.Services.Llm.Abstractions;
 
 namespace CerebraStill.Tests;
 

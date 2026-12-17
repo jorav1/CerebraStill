@@ -1,5 +1,8 @@
-using CerebraStill.Services;
 using Xunit;
+using CerebraStill.Services.Output;
+using CerebraStill.Services.Knowledge;
+using CerebraStill.Services.Project;
+using CerebraStill.Services.Project.Abstractions;
 
 namespace CerebraStill.Tests;
 

@@ -1,9 +1,11 @@
 using CerebraStill.Data;
 using CerebraStill.Data.Entities;
 using CerebraStill.Models;
-using CerebraStill.Services;
 using Microsoft.EntityFrameworkCore;
 using Xunit;
+using CerebraStill.Services.Knowledge;
+using CerebraStill.Services.Knowledge.Abstractions;
+using CerebraStill.Services.Project;
 
 namespace CerebraStill.Tests;
 

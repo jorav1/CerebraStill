@@ -2,8 +2,8 @@ using System.IO.Compression;
 using System.Security.Cryptography;
 using System.Text;
 using CerebraStill.Models;
-using CerebraStill.Services;
 using Xunit;
+using CerebraStill.Services.Parsing;
 
 namespace CerebraStill.Tests;
 

@@ -1,5 +1,5 @@
-using CerebraStill.Services;
 using Xunit;
+using CerebraStill.Services.Pipeline;
 
 namespace CerebraStill.Tests;
 

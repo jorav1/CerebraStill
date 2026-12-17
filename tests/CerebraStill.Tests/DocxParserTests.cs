@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using CerebraStill.Models;
-using CerebraStill.Services;
 using Xunit;
+using CerebraStill.Services.Parsing;
 
 namespace CerebraStill.Tests;
 

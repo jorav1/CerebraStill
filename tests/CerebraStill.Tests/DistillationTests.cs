@@ -1,7 +1,8 @@
 using System.Text.Json;
 using CerebraStill.Models;
-using CerebraStill.Services;
 using Xunit;
+using CerebraStill.Services.Distillation;
+using CerebraStill.Services.Knowledge;
 
 namespace CerebraStill.Tests;
 

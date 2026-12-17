@@ -1,9 +1,9 @@
 using System.Security.Cryptography;
 using CerebraStill.Data;
 using CerebraStill.Data.Entities;
-using CerebraStill.Services;
 using Microsoft.EntityFrameworkCore;
 using Xunit;
+using CerebraStill.Services.Project;
 
 namespace CerebraStill.Tests;
 

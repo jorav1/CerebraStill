@@ -1,10 +1,11 @@
 using CerebraStill.Data;
 using CerebraStill.Data.Entities;
 using CerebraStill.Models;
-using CerebraStill.Services;
 using Microsoft.EntityFrameworkCore;
 using UglyToad.PdfPig;
 using Xunit;
+using CerebraStill.Services.Parsing;
+using CerebraStill.Services.Project;
 
 namespace CerebraStill.Tests;
 

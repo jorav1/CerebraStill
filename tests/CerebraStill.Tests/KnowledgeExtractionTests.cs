@@ -7,6 +7,13 @@ using CerebraStill.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Xunit;
+using CerebraStill.Services.Project;
+using CerebraStill.Services.Knowledge;
+using CerebraStill.Services.Knowledge.Abstractions;
+using CerebraStill.Services.Llm.Abstractions;
+using CerebraStill.Services.Llm;
+using CerebraStill.Services.Pipeline;
+using CerebraStill.Services.Project.Abstractions;
 
 namespace CerebraStill.Tests;
 

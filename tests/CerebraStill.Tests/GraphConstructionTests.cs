@@ -8,6 +8,9 @@ using CerebraStill.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Xunit;
+using CerebraStill.Services.Knowledge;
+using CerebraStill.Services.Project;
+using CerebraStill.Services.Knowledge.Abstractions;
 
 namespace CerebraStill.Tests;
 
